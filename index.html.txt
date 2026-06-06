@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kepher Freelance Hub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: black;
+    border-bottom: 2px solid gold;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    color: gold;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+    padding: 40px 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    color: gold;
+    font-size: 40px;
+}
+
+.hero p {
+    color: #ccc;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.card {
+    background: #1a1a1a;
+    border: 1px solid gold;
+    padding: 15px;
+    width: 220px;
+    border-radius: 10px;
+}
+
+/* BUTTONS */
+button {
+    background: gold;
+    border: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* FORM */
+form {
+    max-width: 500px;
+    margin: auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid gold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid gold;
+    color: #aaa;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">K Freelance Hub</div>
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('services')">Services</a>
+<a onclick="show('order')">Order</a>
+<a onclick="show('admin')">Admin</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section active">
+<div class="hero">
+<h1>Kepher Freelance Hub</h1>
+<p>Professional Freelance Services: Design, Data Entry, Virtual Assistant & Web Development</p>
+<button onclick="show('order')">Hire Me</button>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+<h2 style="color:gold;text-align:center;">Services</h2>
+
+<div class="cards">
+<div class="card">Graphic Design</div>
+<div class="card">Data Entry</div>
+<div class="card">Customer Support</div>
+<div class="card">Virtual Assistant</div>
+<div class="card">Website Creation</div>
+</div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="section">
+<h2 style="color:gold;text-align:center;">Place an Order</h2>
+
+<form onsubmit="submitOrder(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="email" placeholder="Your Email" required>
+
+<select id="service">
+<option>Graphic Design</option>
+<option>Data Entry</option>
+<option>Customer Support</option>
+<option>Virtual Assistant</option>
+<option>Website Creation</option>
+</select>
+
+<textarea id="details" placeholder="Project Details"></textarea>
+
+<button type="submit">Submit Order</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+<h3 style="color:gold;">Pay via PayPal</h3>
+<a href="https://www.paypal.com/paypalme/ochiengkepher3" target="_blank">
+<button>Pay Now</button>
+</a>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="section">
+<h2 style="color:gold;text-align:center;">Admin Dashboard</h2>
+
+<div style="text-align:center;">
+<button onclick="loadOrders()">Load Orders</button>
+<button onclick="clearOrders()">Clear Orders</button>
+</div>
+
+<div id="orders"></div>
+</section>
+
+<footer>
+© 2026 Kepher Freelance Hub | All Rights Reserved
+</footer>
+
+<script>
+
+// NAVIGATION
+function show(section){
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(section).classList.add('active');
+}
+
+// SAVE ORDER
+function submitOrder(e){
+    e.preventDefault();
+
+    let order = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        service: document.getElementById("service").value,
+        details: document.getElementById("details").value
+    };
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push(order);
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order submitted successfully!");
+    e.target.reset();
+}
+
+// LOAD ORDERS
+function loadOrders(){
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let box = document.getElementById("orders");
+
+    box.innerHTML = "<h3 style='color:gold;text-align:center;'>Client Orders</h3>";
+
+    orders.forEach((o, i) => {
+        box.innerHTML += `
+        <div style="border:1px solid gold;padding:10px;margin:10px;background:#111;">
+            <b>#${i+1}</b><br>
+            Name: ${o.name}<br>
+            Email: ${o.email}<br>
+            Service: ${o.service}<br>
+            Details: ${o.details}
+        </div>`;
+    });
+}
+
+// CLEAR ORDERS
+function clearOrders(){
+    localStorage.removeItem("orders");
+    document.getElementById("orders").innerHTML = "";
+    alert("Orders cleared!");
+}
+
+</script>
+
+</body>
+</html>
